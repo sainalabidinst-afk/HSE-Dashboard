@@ -11,6 +11,12 @@ from typing import Generator
 
 from app.config import settings
 
+# Import all models to register them with Base
+from app.models import (
+    Site, Department, Employee, Contractor, Equipment,
+    Incident, PTW, Training, Inspection, Observation, Environmental,
+)
+
 # SQLAlchemy setup
 engine = create_engine(
     settings.DATABASE_URL,
@@ -23,6 +29,11 @@ engine = create_engine(
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+
+def create_tables():
+    """Create all tables registered with Base."""
+    Base.metadata.create_all(bind=engine)
 
 
 def get_db() -> Generator[Session, None, None]:

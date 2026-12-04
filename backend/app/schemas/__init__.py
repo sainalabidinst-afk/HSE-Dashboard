@@ -1077,12 +1077,18 @@ class TrainingRecordResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class OperationalListResponse(BaseModel):
-    items: List[Any]
-    total: int
-    page: int
-    page_size: int
-    total_pages: int
-    filters: Dict[str, Any] = {}
-    sort_by: Optional[str] = None
-    sort_order: str = "asc"
+from app.schemas.lightweight import (
+    SiteBase, SiteCreate, SiteResponse,
+    DepartmentBase, DepartmentCreate, DepartmentResponse,
+    EmployeeBase, EmployeeCreate, EmployeeResponse,
+    ContractorBase, ContractorCreate, ContractorResponse,
+    EquipmentBase, EquipmentCreate, EquipmentResponse,
+    IncidentBase, IncidentCreate, IncidentUpdate, IncidentResponse,
+    PTWBase, PTWCreate, PTWUpdate, PTWResponse,
+    TrainingBase, TrainingCreate, TrainingUpdate, TrainingResponse,
+    InspectionBase, InspectionCreate, InspectionUpdate, InspectionResponse,
+    ObservationBase, ObservationCreate, ObservationUpdate, ObservationResponse,
+    EnvironmentalBase, EnvironmentalCreate, EnvironmentalUpdate, EnvironmentalResponse,
+    KPICard, ExecutiveSummary, IncidentStats, PTWStats, TrainingStats,
+    EnvironmentalStats
+)

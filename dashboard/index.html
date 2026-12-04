@@ -60,6 +60,13 @@
     <div><h1>HSE Dashboard — Site Alpha</h1><div style="font-size:12px;opacity:.8">SMKP Minerba · ISO 45001</div></div>
     <div style="display:flex;align-items:center;gap:12px;">
       <div id="dynamic-menu"></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:11px;opacity:.9;">
+        <a href="#" onclick="HSEApp.navigateTo('lightweight-executive','dashboard')" style="color:#9ca3af;margin-right:12px">Executive</a>
+        <a href="#" onclick="HSEApp.navigateTo('lightweight-daily-ops','dashboard')" style="color:#9ca3af;margin-right:12px">Daily Ops</a>
+        <a href="#" onclick="HSEApp.navigateTo('lightweight-incidents','dashboard')" style="color:#9ca3af;margin-right:12px">Incident</a>
+        <a href="#" onclick="HSEApp.navigateTo('lightweight-training','dashboard')" style="color:#9ca3af;margin-right:12px">Training</a>
+        <a href="#" onclick="HSEApp.navigateTo('lightweight-environmental','dashboard')" style="color:#9ca3af">Environmental</a>
+      </div>
       <div class="clock" id="clock"></div>
       <span id="current-user" style="font-size:12px"></span>
       <button onclick="HSEApp.logout()" style="padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer">Logout</button>
@@ -101,6 +108,47 @@
   <div id="view-contractors-list" class="module-view"><div id="contractor-list-content"></div></div>
   <div id="view-contractors-detail" class="module-view"><div id="contractor-detail-container"></div></div>
 
+  <!-- Lightweight MVP Views -->
+  <div id="view-lightweight-executive-dashboard" class="module-view">
+    <div class="page-header"><h2>Executive Summary</h2><button class="btn btn-secondary" onclick="HSEApp.navigateTo('dashboard','dashboard')">Back</button></div>
+    <div class="grid1" id="lightweight-kpi"></div>
+    <div class="grid2">
+      <div class="card">
+        <div style="font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase">Incident Count</div>
+        <div style="font-size:26px;font-weight:700" id="lightweight-incident-count">0</div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase">Fatality Count</div>
+        <div style="font-size:26px;font-weight:700;color:var(--r)" id="lightweight-fatality-count">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-lightweight-daily-ops-dashboard" class="module-view">
+    <div class="page-header"><h2>Daily Operations</h2><button class="btn btn-secondary" onclick="HSEApp.navigateTo('dashboard','dashboard')">Back</button></div>
+    <div class="grid1">
+      <div class="card"><div style="font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase">PTW Open</div><div style="font-size:26px;font-weight:700;color:var(--a)" id="lightweight-ptw-open">0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase">Incidents Today</div><div style="font-size:26px;font-weight:700;color:var(--r)" id="lightweight-incident-today">0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase">Env Exceedances</div><div style="font-size:26px;font-weight:700;color:var(--r)" id="lightweight-env-exceed">0</div></div>
+    </div>
+  </div>
+
+  <div id="view-lightweight-incidents-dashboard" class="module-view">
+    <div class="page-header"><h2>Incident Management</h2><button class="btn btn-secondary" onclick="HSEApp.navigateTo('dashboard','dashboard')">Back</button></div>
+    <div class="filters"><div><label>Site:</label><select id="lw-incident-site"><option value="all">All Sites</option></select></div></div>
+    <div id="lightweight-incident-table"></div>
+  </div>
+
+  <div id="view-lightweight-training-dashboard" class="module-view">
+    <div class="page-header"><h2>Training & Competency</h2><button class="btn btn-secondary" onclick="HSEApp.navigateTo('dashboard','dashboard')">Back</button></div>
+    <div id="lightweight-training-table"></div>
+  </div>
+
+  <div id="view-lightweight-environmental-dashboard" class="module-view">
+    <div class="page-header"><h2>Environmental</h2><button class="btn btn-secondary" onclick="HSEApp.navigateTo('dashboard','dashboard')">Back</button></div>
+    <div id="lightweight-env-table"></div>
+  </div>
+
   <div style="text-align:center;padding:16px;font-size:11px;color:#9ca3af">HSE Dashboard v2.0</div>
 </div>
 
@@ -117,6 +165,7 @@
 <script src="js/modules/equipment.js"></script>
 <script src="js/modules/hira.js"></script>
 <script src="js/modules/contractor.js"></script>
+<script src="js/modules/lightweight.js"></script>
 <script src="js/app.js"></script>
 
 <script>

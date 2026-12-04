@@ -1,0 +1,137 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "hse-lightweight-ops",
+    "title": "HSE Lightweight Operations",
+    "tags": ["hse", "lightweight", "operations"],
+    "timezone": "Asia/Jakarta",
+    "panels": [
+      {
+        "type": "stat",
+        "title": "Open PTW",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT count(*) FROM hse.ptw WHERE ptw_status = 'OPEN'"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": { "steps": [{ "value": 0, "color": "green" }, { "value": 1, "color": "orange" }, { "value": 5, "color": "red" }] }
+          }
+        },
+        "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 }
+      },
+      {
+        "type": "stat",
+        "title": "Open Incidents",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT count(*) FROM hse.incident WHERE case_status != 'Closed'"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": { "steps": [{ "value": 0, "color": "green" }, { "value": 1, "color": "orange" }, { "value": 5, "color": "red" }] }
+          }
+        },
+        "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 }
+      },
+      {
+        "type": "stat",
+        "title": "Near Miss Today",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT count(*) FROM hse.incident WHERE incident_category = 'Near Miss' AND incident_date::date = CURRENT_DATE"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": { "steps": [{ "value": 0, "color": "green" }, { "value": 1, "color": "orange" }, { "value": 3, "color": "red" }] }
+          }
+        },
+        "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 }
+      },
+      {
+        "type": "stat",
+        "title": "Expired Training",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT count(*) FROM hse.training WHERE expiry_date < CURRENT_DATE AND status != 'Expired'"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": { "steps": [{ "value": 0, "color": "green" }, { "value": 1, "color": "orange" }, { "value": 5, "color": "red" }] }
+          }
+        },
+        "gridPos": { "x": 0, "y": 4, "w": 4, "h": 4 }
+      },
+      {
+        "type": "stat",
+        "title": "Equipment Overdue",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT count(*) FROM hse.equipment WHERE next_inspection < CURRENT_DATE OR certification_expiry < CURRENT_DATE"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": { "steps": [{ "value": 0, "color": "green" }, { "value": 1, "color": "orange" }, { "value": 3, "color": "red" }] }
+          }
+        },
+        "gridPos": { "x": 4, "y": 4, "w": 4, "h": 4 }
+      },
+      {
+        "type": "stat",
+        "title": "Environmental Exceedances",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT count(*) FROM hse.environmental WHERE exceeded = TRUE AND reading_date = CURRENT_DATE"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": { "mode": "thresholds" },
+            "thresholds": { "steps": [{ "value": 0, "color": "green" }, { "value": 1, "color": "orange" }, { "value": 1, "color": "red" }] }
+          }
+        },
+        "gridPos": { "x": 8, "y": 4, "w": 4, "h": 4 }
+      },
+      {
+        "type": "table",
+        "title": "Open Incident Feed",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT incident_id, incident_type, severity_class, incident_location, case_status FROM hse.incident WHERE case_status != 'Closed' ORDER BY incident_date DESC LIMIT 20"
+          }
+        ],
+        "gridPos": { "x": 0, "y": 8, "w": 12, "h": 6 }
+      },
+      {
+        "type": "table",
+        "title": "PTW Status",
+        "datasource": "PostgreSQL-HSE",
+        "targets": [
+          {
+            "expr": "SELECT ptw_id, ptw_type, ptw_status, site_id, start_at FROM hse.ptw WHERE ptw_status = 'OPEN' ORDER BY start_at DESC LIMIT 20"
+          }
+        ],
+        "gridPos": { "x": 12, "y": 8, "w": 12, "h": 6 }
+      }
+    ],
+    "time": { "from": "now-24h", "to": "now" },
+    "refresh": "30s"
+  }
+}

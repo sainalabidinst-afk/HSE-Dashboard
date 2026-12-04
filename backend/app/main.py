@@ -9,6 +9,7 @@ import logging
 
 from app.config import settings
 from app.controllers import router as api_router
+from app.controllers.lightweight import router as lightweight_router
 from app.database import engine
 from app.utils.observability import setup_observability
 
@@ -132,6 +133,7 @@ async def root():
 
 # Include API routes
 app.include_router(api_router)
+app.include_router(lightweight_router)
 
 
 # =============================================
@@ -144,6 +146,14 @@ async def startup_event():
     logger.info(f"Starting {settings.APP_NAME} v{settings.APP_VERSION}")
     logger.info(f"Environment: {'Development' if settings.DEBUG else 'Production'}")
     logger.info(f"Database: {settings.DATABASE_URL.split('@')[1] if '@' in settings.DATABASE_URL else 'configured'}")
+
+    # Create lightweight tables if they don't exist
+    try:
+        from app.database import create_tables
+        create_tables()
+        logger.info("Lightweight database tables verified/created")
+    except Exception as e:
+        logger.warning(f"Could not create lightweight tables: {e}")
 
     # Initialize observability stack
     try:

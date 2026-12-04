@@ -8,3 +8,7 @@ from app.models.hse_models import (
 from app.models.audit import AuditPlan, AuditFinding, Evidence, AuditTrail, CorrectiveAction
 from app.models.alert import AlertRule, Alert, NotificationLog
 from app.models.ai import AIDocument, AIDocumentChunk, AIConversation, AIMessage
+from app.models.lightweight import (
+    Site, Department, Employee, Contractor, Equipment,
+    Incident, PTW, Training, Inspection, Observation, Environmental
+)
